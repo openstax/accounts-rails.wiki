@@ -1,0 +1,19 @@
+- Clone the accounts-rails repo and make a branch
+- Force installation of Rails 5.2 in Gemfile. If this is not done, 6.1.1 is defaulted which does not work
+    - `gem "rails", "5.2.4.3"`
+- Create ox_accounts_rails user in Postgres with a password
+    - `create user ox_accounts_rails with password 'password goes here';`
+- Update `accounts-rails/spec/dummy/config/database.yml` with the new password
+- Update `ox_accounts_rails` user with the correct permissions
+    - `ALTER USER ox_accounts_rails SUPERUSER CREATEDB CREATEROLE LOGIN;`
+- Create databases
+    - `bundle exec rake --trace db:create db:schema:load db:seed`
+- Add field to database
+    - Using `rails generate migration...` does not work
+    - Create migration file by hand. Be sure to use the next file number in the file name.
+- Updating in application using accounts-rails
+    - Add new gem version to your application
+        - `bundle install`
+    - Run accounts-rails install again. This will move any new migrations to your application.
+        - `bundle exec rake openstax_accounts:install:migrations`
+    - Run `rails db:migrate` to run the migrations
