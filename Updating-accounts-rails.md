@@ -1,5 +1,5 @@
 - Clone the accounts-rails repo and make a branch
-- Force installation of Rails 5.2 in Gemfile. If this is not done, 6.1.1 is defaulted which does not work
+- Force installation of Rails 5.2 in Gemfile might be needed. Rails 6 could be defaulted which might not work for the installation.
     - `gem "rails", "5.2.4.3"`
 - Create ox_accounts_rails user in Postgres with a password
     - `create user ox_accounts_rails with password 'password goes here';`
